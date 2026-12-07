@@ -84,13 +84,13 @@ candidate. Use values available in that round.
 
 | Round | Entry | Old value | Candidate | New value |
 |---|---|---|---|---|
-| `B` | `A -> C` | 7 | TODO | TODO |
-| `C` | `A -> D` | infinity | TODO | TODO |
-| `C` | `B -> D` | infinity | TODO | TODO |
+| `B` | `A -> C` | 7 | 3 + 2 = 5 | 5 |
+| `C` | `A -> D` | infinity | 5 + 1 = 6 | 6 |
+| `C` | `B -> D` | infinity | 2 + 1 = 3 | 3 |
 
 Give a shortest path from `A` to `D` and its length. 
 
-[**TODO**]
+A -> B -> C -> D, length 3 + 2 + 1 = 6.
 
 ### 1.2 Implementation and analysis
 
@@ -105,6 +105,10 @@ negative cycle exists. An empty matrix returns `[]`.
 **TODO 1.3:** Derive the time and auxiliary space bounds from the loops
 and copied matrix. Explain why a route found through `B` can be reused
 in the later `C` round. 
+
+The three loops over k, i, and j each run n times and the inner step is constant, so the time is O(n^3). The copied matrix has n^2 entries, so the extra space is O(n^2).
+
+After the B round, distance[A][C] is already 5. In the C round we just use that stored value in distance[A][C] + distance[C][D], so the path through B is reused instead of being found again.
 
 
 
@@ -158,11 +162,13 @@ Use `a = "cat"` and `b = "cut"`. The first two rows are provided.
 |---|---|---|---|---|
 | Empty | 0 | 1 | 2 | 3 |
 | c | 1 | 0 | 1 | 2 |
-| ca | 2 | TODO | TODO | TODO |
-| cat | 3 | TODO | TODO | TODO |
+| ca | 2 | 1 | 1 | 2 |
+| cat | 3 | 2 | 2 | 1 |
 
 **TODO 2.1:** Fill the six cells. For `dp[2][2]`, show all three candidate
 costs and identify the operation that produces the minimum. 
+
+For dp[2][2], delete gives dp[1][2] + 1 = 2, insert gives dp[2][1] + 1 = 2, and substitute gives dp[1][1] + 1 = 1 since a and u are different. The minimum is 1, from substituting a with u.
 
 ### 2.2 Implementation and analysis
 
@@ -172,6 +178,10 @@ Empty strings are valid inputs. Character comparisons are case-sensitive.
 **TODO 2.3:** Derive time and space bounds for lengths `m` and `n`.
 Explain why transforming an empty string into a nonempty string requires
 a nonzero base-case value.
+
+The table has (m+1)(n+1) cells and each one takes constant time to fill, so the time and space are both O(mn).
+
+An empty string has nothing to keep or substitute, so the only way to get a string of length j is to insert all j characters. That is j edits, so dp[0][j] = j and not 0.
 
 ---
 
